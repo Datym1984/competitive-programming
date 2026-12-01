@@ -1,3 +1,4 @@
+//find max flow in O(n^2*m)
 struct Dinic {
     struct edge {
         int v, u, c, f;
@@ -17,7 +18,7 @@ struct Dinic {
         edges.emplace_back(u, v, 0, 0);
     }
 
-    Dinic(int n) {//initialization
+    Dinic(int n) {
         level.resize(n), ptr.resize(n);
         g.resize(n);
     }
