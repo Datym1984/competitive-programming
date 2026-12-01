@@ -1,7 +1,9 @@
+//for each idx i find longest palindrome centred at i
+// A[i] - radius odd pal, B[i] - radius even pal
 //sample: s = aaba
 //      : A = 1121 - odd palindrome
 //      : B = 0100 - even palindrome
-void manaker(const string &s) {
+pair<vector<int>, vector<int>> manaker(string s) {
     int n = s.size();
     vector<int> A(n);
     int l = -1, r = -1;
@@ -27,4 +29,5 @@ void manaker(const string &s) {
             r = i + B[i] - 1;
         }
     }
+    return {A, B};
 }
