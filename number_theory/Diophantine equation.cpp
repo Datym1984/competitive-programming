@@ -1,5 +1,5 @@
 //find x and y such that ax+by=c, x->min and x >= 0
-//if equation dont has solution solve_eq will return {-1, -1}
+//if equation don't has solution solve_eq will return {-1, -1}
 int expanded_gcd(int a, int b, int &x, int &y) {
     if (a == 0) {
         x = 0, y = 1;
