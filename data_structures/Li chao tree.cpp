@@ -1,44 +1,47 @@
+//Implicit LiChao tree
+//Can add linear function in O(log c)
+//Can find line with maximal value at point x in O(log c)
+//[l:r), l - inclusive, r - exclusive
 const ll inf = 2e18 + 10;
-const int c = 1e9 + 10;
 
-struct line {
-    ll k=0, b=-inf;
-    int idx=-1;
+struct Line {
+    ll k = 0, b = -inf;
+    int idx = -1;
 
-    line() = default;
-    line(ll k, ll b, int idx) : k(k), b(b), idx(idx) {}
+    Line() = default;
+    Line(ll k, ll b, int idx = -1) : k(k), b(b), idx(idx) {}
 
     ll operator[](ll x) {
         return k * x + b;
     }
 };
 
-struct li_chao {
+struct LiChao {
     struct node {
-        node *lc=nullptr, *rc=nullptr;
-        line ln;
+        node* lc = nullptr, * rc = nullptr;
+        Line ln;
     };
 
-    node *root = new node();
+    node* root = new node();
 
-    ~li_chao() {
+    ~LiChao() {
         del(root);
     }
 
-    void del(node *v) {
+    void del(node* v) {
         if (v == nullptr) return;
         del(v->lc), del(v->rc);
         delete v;
     }
 
-    void expand(node *v) {
+    void expand(node* v) {
         if (v->lc == nullptr)
             v->lc = new node();
         if (v->rc == nullptr)
             v->rc = new node();
     }
 
-    void add_line(node *v, int l, int r, line ln) {
+    void add_line(node* v, int l, int r, Line ln) {
         int m = (l + r) / 2;
         if (v->ln[m] < ln[m])
             swap(v->ln, ln);
@@ -52,12 +55,12 @@ struct li_chao {
         }
     }
 
-    line get(node *v, int l, int r, ll x) {
-        if (v == nullptr) return line();
+    Line get(node* v, int l, int r, ll x) {
+        if (v == nullptr) return Line();
         if (l + 1 == r)
             return v->ln;
         int m = (l + r) / 2;
-        line res;
+        Line res;
         if (x < m)
             res = get(v->lc, l, m, x);
         else
