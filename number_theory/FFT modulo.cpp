@@ -1,3 +1,4 @@
+//multiply two polinomials in O(n log n)
 int power(int a, int b, const int mod) {
     int ans = 1;
     while (b) {
