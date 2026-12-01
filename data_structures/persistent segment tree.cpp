@@ -1,4 +1,8 @@
-//add to range and get sum on [:), can roll back to previous versions
+//add to range and get sum on [l:r) in O(log n)
+//upd return new segment tree
+//
+//if updates're at points don't used push to
+//consume less memory
 struct node {
     ll sm=0, p=0;
     node *lc=nullptr, *rc=nullptr;
