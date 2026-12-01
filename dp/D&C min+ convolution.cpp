@@ -1,7 +1,6 @@
 //A - concave vector i.e. A[i] - A[i - 1] <= A[i + 1] - A[i]
 //B - arbitrary sequence
 //C[i] = min<j>(B[j]+A[i-j])
-//idea: C[i] - increasing
 //solution in O(n*log(n))
 vector<int> min_plus_convolution(int n, int m, vector<int> A, vector<int> B) {
     vector<int> C(n + m - 1);
