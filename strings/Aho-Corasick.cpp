@@ -1,4 +1,4 @@
-int ALPH = 26;
+const int alph = 26;
 
 struct AhoCorasick {
     struct node {
@@ -8,12 +8,11 @@ struct AhoCorasick {
         int link = -1;
         int p = -1;
         int pc = -1;
-
         int suplink = -1;
 
         node() {
-            to.resize(ALPH, -1);
-            trie.resize(ALPH, false);
+            to.resize(alph, -1);
+            trie.resize(alph, false);
         }
     };
 
@@ -23,9 +22,10 @@ struct AhoCorasick {
         mem.resize(1);
     }
 
-    void add_string(vector<int> s) {
+    void add_string(string s) {
         int v = 0;
-        for (int c : s) {
+        for (char c : s) {
+            c -= 'a';
             if (!mem[v].trie[c]) {
                 int u = mem.size();
                 mem[v].to[c] = u;
@@ -39,7 +39,7 @@ struct AhoCorasick {
         mem[v].ter = true;
     }
 
-    void build_automaton() {
+    void build() {
         queue<int> Q;
         Q.push(0);
         while (!Q.empty()) {
@@ -55,7 +55,7 @@ struct AhoCorasick {
             if (!mem[mem[v].link].ter)
                 mem[v].suplink = mem[mem[v].link].suplink;
 
-            for (int c = 0; c < ALPH; c++) {
+            for (int c = 0; c < alph; c++) {
                 if (mem[v].trie[c])
                     Q.push(mem[v].to[c]);
                 else if (v == 0)
