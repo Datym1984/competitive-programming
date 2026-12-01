@@ -1,5 +1,6 @@
+//multiply two polynomials in O(n log n)
 const ld eps = 1e-8;
-const ld pi = acos(-1);
+const ld pi = number::pi;
 
 void fft(vector<complex<ld>> &A) {
     int n = A.size();
