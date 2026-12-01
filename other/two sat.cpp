@@ -1,3 +1,6 @@
+//find any solution (a1 or a2) and (a3 or a4)... = 1
+//or return [-1, -1, ..., -1] if there is no solution
+//2v - affirmation, 2v+1 - negation
 struct TwoSat {
     vector<vector<int>> g, gr;
     vector<int> comp, order;
@@ -9,16 +12,19 @@ struct TwoSat {
         comp.resize(n * 2), used.resize(n * 2);
     }
 
-private:
     void add_edge(int v, int u) {
         g[v].push_back(u);
         gr[u].push_back(v);
     }
 
-public:
     void add_or(int v, int u) {
         add_edge(v ^ 1, u);
         add_edge(u ^ 1, v);
+    }
+
+    void add_xor(int v, int u) {
+        add_or(v, u ^ 1);
+        add_or(v ^ 1, u);
     }
 
     vector<int> get() {
