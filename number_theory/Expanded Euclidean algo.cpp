@@ -1,3 +1,5 @@
+//find x, y: ax+by=gcd(x,y)
+//return gcd(x,y)
 int expanded_gcd(int a, int b, int &x, int &y) {
     if (a == 0) {
         x = 0, y = 1;
