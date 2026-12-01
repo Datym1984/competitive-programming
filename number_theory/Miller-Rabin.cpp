@@ -1,4 +1,4 @@
-//checks whether a number is prime or not
+//check whether a number is prime or not
 ll power(ll a, ll b, ll mod) {
     if (b == 0)
         return 1;
