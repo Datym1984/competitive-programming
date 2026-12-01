@@ -1,3 +1,6 @@
+//ModInt calculate arithmetic operation two different moduli
+//you can change base1, base2, mod1, mod2, maxn if it's necessary
+//!!! don't forget involve precalc
 struct ModInt {
     static constexpr int base1 = 29, base2 = 31;
     static constexpr int mod1 = 1e9 + 7, mod2 = 1e9 + 9;
