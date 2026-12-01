@@ -5,16 +5,6 @@
 
 mt19937 gen(1984);
 
-bool check(vector<int> &P) {
-    for (int i = 0; i < P.size(); i++) {
-        for (int j = i + 1; j < P.size(); j++) {
-            if (i + P[i] == j + P[j] || i - P[i] == j - P[j])
-                return false;
-        }
-    }
-    return true;
-}
-
 void solve() {
     int n;
     cin >> n;
@@ -28,15 +18,6 @@ void solve() {
         D1[i + P[i]]++;
         D2[i - P[i] + (n - 1)]++;
     }
-
-    auto calc_score = [&](){
-        int score = 0;
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++)
-                score += (P[i] + i == P[j] + j) || (P[i] - i == P[j] - j);
-        }
-        return score;
-    };
 
     auto apply = [&](int i, int j, int score){
         auto calc_d = [&P, n](int i){
@@ -87,23 +68,17 @@ void solve() {
     while (score != 0) {
         int i = gen() % n, j = gen() % n;
         if (i == j) continue;
-
-        swap(P[i], P[j]);
-        int real_new_score = calc_score();
-        swap(P[i], P[j]);
-
         int new_score = apply(i, j, score);
-
         int d = new_score - score;
         if (new_score < score || dis(gen) < exp(-d / T))
             score = new_score;
-        else {
+        else
             apply(i, j, new_score);
-        }
         T *= c;
     }
-    assert(check(P));
-    rep(n) {
-        cout << P[i] + 1 << '\n';
+    for (int i = 0; i < n; i++) {
+        string s(n, '_');
+        s[P[i]] = 'Q';
+        cout << s << '\n';
     }
 }
