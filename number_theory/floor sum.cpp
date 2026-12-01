@@ -1,4 +1,4 @@
-//calcucate sum{0<=i<n} floor((k * i + b) / m)
+//calcucate sum{0<=i<n} floor((k * i + b) / m) in O(log n)
 int floor_sum(int k, int b, int m, int n) {
     int ans = 0;
     int tmp = k / m;
