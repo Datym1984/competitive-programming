@@ -1,6 +1,6 @@
 struct BigInt {
-    const static int base = 1e2;
-    const static int len = 2;
+    const static int base = 1e8;
+    const static int len = 8;
     vector<int> dig;
 
     BigInt(int n = 0) {
