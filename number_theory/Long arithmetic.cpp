@@ -102,6 +102,36 @@ struct BigInt {
         return (*this);
     }
 
+    BigInt operator/(const BigInt& other) const {
+        auto div2 = [](BigInt val)->BigInt {
+            int carry = 0;
+            for (int i = (int)val.dig.size() - 1; i >= 0; i--) {
+                int x = (carry + val.dig[i]);
+                val.dig[i] = x / 2;
+                carry = BigInt::base * (x % 2);
+            }
+            while (val.dig.size() >= 2 && val.dig.back() == 0)
+                val.dig.pop_back();
+            return val;
+        };
+
+        BigInt l = 0, r = (*this) + 1;
+        while (l + 1 < r) {
+            BigInt m = div2(l + r);
+            BigInt val = other * m;
+            if ((*this) < val)
+                r = m;
+            else
+                l = m;
+        }
+        return l;
+    }
+
+    BigInt operator/=(const BigInt& other) {
+        (*this) = (*this) / other;
+        return *this;
+    }
+
     bool operator<(const BigInt& other) const {
         if (dig.size() == other.dig.size()) {
             int i = (int) dig.size() - 1;
