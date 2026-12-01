@@ -1,4 +1,6 @@
-vector<int> PrefFunc(string &s) {
+//PrefFunc calculate prefix function in O(n)
+//ZFunc calculate Z-function in O(n)
+vector<int> PrefFunc(string s) {
     int n = s.size();
     vector<int> P(n);
     for (int i = 1; i < n; i++) {
@@ -13,7 +15,7 @@ vector<int> PrefFunc(string &s) {
     return P;
 }
 
-vector<int> ZFunc(string &s) {
+vector<int> ZFunc(string s) {
     int n = s.size();
     vector<int> Z(n);
     int l = -1, r = -1;
