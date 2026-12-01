@@ -1,9 +1,11 @@
+//find minimum on [l:r) in O(1)
+//preprocessing in O(n log n)
 struct ST {
     const int k = 20;
     vector<int> lg;
     vector<vector<int>> t;
 
-    void build(vector<int> &A) {
+    void build(vector<int> A) {
         int n = (int) A.size();
         lg.resize(n + 1);
         t.resize(k, vector<int> (n));
@@ -19,11 +21,7 @@ struct ST {
             lg[i] = lg[i / 2] + 1;
     }
 
-    ST(vector<int> A) {
-        build(A);
-    }
-
-    int get(int l, int r) {//return min[l:r)
+    int get(int l, int r) {
         assert(l < r);
         int sz = r - l;
         return min(t[lg[sz]][l], t[lg[sz]][r - (1 << lg[sz])]);
