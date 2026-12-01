@@ -1,4 +1,8 @@
-vector<int> suffix_array(string &s) {
+//build suf_ar in O(n log n)
+//lcp[i] = longest common prefix A[i] and A[i - 1]
+//lcp[0] = 0
+//calc_lcp works in O(n)
+vector<int> suf_ar(string &s) {
     s += '#';
     int n = s.size();
     vector<int> P(n);
@@ -31,4 +35,25 @@ vector<int> suffix_array(string &s) {
     P.erase(P.begin());
     s.pop_back();
     return P;
+}
+
+vector<int> cacl_lcp(string s, vector<int> A) {
+    int n = A.size();
+    vector<int> pos(n);
+    for (int i = 0; i < n; i++)
+        pos[A[i]] = i;
+    vector<int> lcp(n);
+    int len = 0;
+    for (int i = 0; i < n; i++) {
+        int idx = pos[i];
+        if (idx == 0) {
+            len = 0;
+            continue;
+        }
+        while (max(i, A[idx - 1]) + len < n && s[i + len] == s[A[idx - 1] + len])
+            len++;
+        lcp[idx] = len;
+        len = max(0, len - 1);
+    }
+    return lcp;
 }
