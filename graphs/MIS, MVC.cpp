@@ -1,3 +1,6 @@
+//part using only for MIS/MVC
+//solve return list of edges
+//MVC = V \ MIS
 struct matching {
     vector<vector<int>> g;
     vector<int> c, used2;
@@ -85,15 +88,12 @@ struct matching {
                     MIS_dfs(v, vis);
             }
         }
-
-        vector<int> vertex_cover;
-        vector<int> independent_set;
+        
+        vector<int> mis;
         for (int v = 0; v < n; v++) {
             if (part[v] == 0 && vis[v] || part[v] == 1 && !vis[v])
-                independent_set.push_back(v);
-            else
-                vertex_cover.push_back(v);
+                mis.push_back(v);
         }
-        return independent_set;
+        return mis;
     }
 };
