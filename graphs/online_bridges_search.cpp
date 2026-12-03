@@ -1,3 +1,6 @@
+//after each edge addition, contains in ans
+//count of bridge
+//complexity: O(Δans * a(n))
 struct DSU {
     int n, ans;
     vector<int> sz_cc, par_cc, par_2cc, par_t;
