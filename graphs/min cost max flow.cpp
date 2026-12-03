@@ -84,7 +84,7 @@ struct MCMF {
         return mp(flow, cost);
     }
 
-    pair<ll, ll> min_cost_max_flow(int s, int t) {
+    pair<ll, ll> get_mcmf(int s, int t) {
         ll flow = 0, cost = 0;
         ford_belman(s);
         while (true) {
