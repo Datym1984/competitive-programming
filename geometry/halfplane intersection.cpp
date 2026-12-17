@@ -1,3 +1,4 @@
+//you need to check intersection is not empty
 const ll maxc = 1e9 + 10;
 
 vector<pair<pt, pt>> halfplane_insect(vector<pair<pt, pt>> A) {
