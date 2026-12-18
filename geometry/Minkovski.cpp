@@ -13,7 +13,7 @@ vector<pt> minkovski(vector<pt> P, vector<pt> Q) {
     int i = 0, j = 0;
     while (i + 2 < P.size() || j + 2 < Q.size()) {
         res.push_back(P[i] + Q[j]);
-        ll c = cross(P[i + 1] - P[i], Q[i + 1] - Q[i]);
+        ll c = cross(P[i + 1] - P[i], Q[j + 1] - Q[j]);
         if (c >= 0 && i + 2 < P.size()) i++;
         if (c <= 0 && j + 2 < Q.size()) j++;
     }
