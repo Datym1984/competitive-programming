@@ -27,6 +27,10 @@ struct TwoSat {
         add_or(v ^ 1, u);
     }
 
+    void add_eq(int v, int u) {
+        add_xor(v, u ^ 1);
+    }
+
     vector<int> get() {
         auto dfs = [&](auto &&self, int v)->void {
             used[v] = true;
