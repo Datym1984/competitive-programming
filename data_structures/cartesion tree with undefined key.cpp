@@ -1,3 +1,5 @@
+//splitk(v, k) the first returning tree contains k element
+//the second contains other element
 mt19937 gen(1984);
 
 struct node {
