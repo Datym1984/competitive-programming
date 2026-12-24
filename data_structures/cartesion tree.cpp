@@ -1,3 +1,5 @@
+//split(k, val): the first returning tree contains elements < val
+//the second tree contains elements >= val
 mt19937 gen(228);
 
 struct node {
