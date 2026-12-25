@@ -1,5 +1,5 @@
 //HPInt must be not empty
-//don't use double
+//doesn't use double
 const ll maxc = 1e9 + 10;
 
 struct HP {
@@ -27,7 +27,7 @@ struct HP {
             return false;
         if (a * o.a + b * o.b <= 0)
             return false;
-        return c * (abs(o.a) + abs(o.b)) >= o.c * (abs(a) + abs(b));
+        return (__int128) c * ((__int128) abs(o.a) + abs(o.b)) >= (__int128) o.c * ((__int128) abs(a) + abs(b));
     }
 };
 
