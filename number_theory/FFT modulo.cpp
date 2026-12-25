@@ -40,7 +40,7 @@ vector<int> mult(vector<int> A, vector<int> B) {
     n <<= 1;
     A.resize(n);
     B.resize(n);
-    const int mod = (1 << 23) * 119 + 1;
+    const int mod = (1 << 23) * 119 + 1;//or (2^64)-(2^32)+1
     fft(A, mod);
     fft(B, mod);
     vector<int> C(n);
